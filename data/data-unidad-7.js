@@ -680,7 +680,7 @@ function ejerciciosUnidad7() {
     const a = U7_ACT[k], v = verb[sin(a[0])]; if (!v) return;
     const PL = ["я", "ты", "он / она́", "мы", "вы", "они́"], pR = ["Я", "Ты", "Он", "Мы", "Вы", "Они́"];
     v.f.forEach((f, i) => out.push({ id: "U7-conjw-" + v.id + "-" + i, tipo: "conjugar-escribir", forma: "escribir", dificultad: 2, modulo: 6, grupo: v.id + "-" + i, items: ["lex:" + v.id],
-      pide: "Escribe la forma del verbo.", grande: PL[i] + " + " + v.ac, audio: pR[i] + " " + f, audioManual: true, esperadas: [f, pR[i] + " " + f], idioma: "ru", explicacion: "**" + v.ac + " → " + PL[i] + " " + f + "**" }));
+      pide: "Escribe la forma del verbo.", grande: PL[i] + " + " + v.ac, audio: pR[i] + " " + f, audioManual: true, esperadas: [f, pR[i] + " " + f].concat(i === 2 ? ["Она́ " + f] : []), idioma: "ru", explicacion: "**" + v.ac + " → " + PL[i] + " " + f + "**" }));
   });
   Object.keys(U7_ACT).forEach((k, j) => {
     const a = U7_ACT[k], v = verb[sin(a[0])]; if (!v) return;

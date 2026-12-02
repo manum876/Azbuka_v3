@@ -284,7 +284,7 @@ const UNIDAD_3 = {
           mas: { texto: "¿Por qué se mueve el acento? En ruso, muchas palabras cortas cambian el acento entre el singular y el plural. No hay una regla simple: los rusos lo aprenden escuchando. Para ti, la ayuda es la marca de acento, que en Azbuka está siempre: léela y repite con el audio. La tabla de abajo muestra el plural de cada palabra con su acento." },
           chequeo: [{ pide: "¿Plural de сло́во?", opciones: ["слова́", "сло́вы"], ok: "слова́", por: "Neutro en **-о**: el plural termina en **-а**." }] },
         { id: "u3-plural-especiales", titulo: "Plurales especiales",
-          texto: "Algunos plurales hay que aprenderlos de memoria: челове́к → лю́ди, ребёнок → де́ти, друг → друзья́, брат → бра́тья, дом → дома́, го́род → города́. Son pocos y muy usados. Y hay palabras que solo existen en plural, como брю́ки (pantalón).",
+          texto: "Algunos plurales hay que aprenderlos de memoria. Son pocos y muy usados:\nOtra palabra: челове́к → лю́ди, ребёнок → де́ти\nEn **-ья**: друг → друзья́, брат → бра́тья, стул (silla) → сту́лья\nMasculinos en **-а**, con el acento al final: дом → дома́, го́род → города́, учи́тель → учителя́, по́вар (cocinero) → повара́\nLas de **-мя**: вре́мя → времена́, и́мя → имена́\nNeutro en **-и**: я́блоко → я́блоки\nLa **ё** desaparece: кошелёк (cartera) → кошельки́\nComo un adjetivo: полице́йский (policía) → полице́йские\nY hay palabras que solo existen en plural, como брю́ки (pantalón).",
           ejemplos: [
             { ru: "Где {де́ти}?", es: "¿Dónde están los chicos?", por: "Ребёнок → де́ти: en plural se usa otra palabra." },
             { ru: "Э́то мои́ {друзья́}.", es: "Son mis amigos.", por: "Друг → друзья́: un plural especial, en **-ья**." },
@@ -408,7 +408,7 @@ function u3Datos() {
     const e = porRu[k], inf = info[k]; if (!e || !inf) return;
     const cz = CASOS[e.id] || {};
     sust.push({ id: e.id, ac: e.acento || e.ru, ru: e.ru, tag: inf.tag, emoji: inf.emoji, tema: tema[k] || inf.tema, desde: desde[k], g: e.gender || null,
-      pl: cz.sg && cz.pl ? cz.pl[0] : null, soloPl: !cz.sg, indecl: cz.tipo === "indeclinable",
+      pl: cz.sg && cz.pl && k !== "небо" ? cz.pl[0] : null,   /* небеса́ es literario: no se practica */ soloPl: !cz.sg, indecl: cz.tipo === "indeclinable",
       es: U3_GLOSA[k] || (e.senses[0].es || "").split(/[,;(]/)[0].trim() });
   });
   const todos = Object.assign({}, U3_ADJ);

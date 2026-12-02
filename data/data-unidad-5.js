@@ -540,7 +540,7 @@ function ejerciciosUnidad5() {
         grande: pRu(i) + " _____", opciones: baraja([f].concat(baraja(uniq(v.f).filter(x => x !== f), vi + i).slice(0, 3)), vi * 3 + i),
         correcta: f, oir: pRu(i) + " " + f, explicacion: u5Cambio(v, i) + " (" + u5EsVerbo(v, i) + ")." }, base));
       out.push(Object.assign({ id: "U5-conjw-" + v.id + "-" + i, tipo: "conjugar-escribir", forma: "escribir", dificultad: 2, modulo: m, pide: "Escribe la forma del verbo.",
-        grande: PL[i] + " + " + v.ac, audio: pRu(i) + " " + f, audioManual: true, esperadas: [f, pRu(i) + " " + f], idioma: "ru", explicacion: u5Cambio(v, i) + " (" + u5EsVerbo(v, i) + ")." }, base));
+        grande: PL[i] + " + " + v.ac, audio: pRu(i) + " " + f, audioManual: true, esperadas: [f, pRu(i) + " " + f].concat(i === 2 ? ["Она́ " + f] : []), idioma: "ru", explicacion: u5Cambio(v, i) + " (" + u5EsVerbo(v, i) + ")." }, base));
       out.push(Object.assign({ id: "U5-pers-" + v.id + "-" + i, tipo: "persona", forma: "elegir", dificultad: 1, modulo: m, pide: "¿Quién lo hace?", grande: f, audio: f,
         opciones: PL.slice(), correcta: PL[i], explicacion: "**" + f + "** es la forma de " + plF(i) + " (" + u5EsVerbo(v, i) + ")." }, base));
     });

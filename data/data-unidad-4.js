@@ -604,7 +604,7 @@ function ejerciciosUnidad4() {
         grande: pr + " _____", opciones: baraja(uniq(v.f), i + p), correcta: f, oir: pr + " " + f,
         explicacion: "**" + v.ac + " → " + PERS[p] + " " + f + "** (" + ["yo", "él / ella", "nosotros", "ellos"][p] + " " + v.esF[p] + ")." }, base));
       out.push(Object.assign({ id: "U4-conjw-" + v.id + "-" + p, tipo: "conjugar-escribir", forma: "escribir", dificultad: 2, modulo: 3, pide: "Escribe la forma del verbo.",
-        grande: PERS[p] + " + " + v.ac, audio: pr + " " + f, audioManual: true, esperadas: [f, pr + " " + f], idioma: "ru",
+        grande: PERS[p] + " + " + v.ac, audio: pr + " " + f, audioManual: true, esperadas: [f, pr + " " + f].concat(p === 1 ? ["Она́ " + f] : []), idioma: "ru",
         explicacion: "**" + v.ac + " → " + PERS[p] + " " + f + "** (" + v.esF[p] + ")." }, base));
       out.push(Object.assign({ id: "U4-pers-" + v.id + "-" + p, tipo: "persona", forma: "elegir", dificultad: 1, modulo: 3, pide: "¿Quién lo hace?", grande: f, audio: f,
         opciones: p === 1 ? ["я", "он / она́", "мы", "они́"] : ["я", "он / она́", "мы", "они́"], correcta: PERS[p],

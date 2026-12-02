@@ -326,7 +326,7 @@ const UNIDAD_12 = {
       intro: "Hasta ahora casi todo fue en singular. Primero, el plural que ya viste; después, el genitivo plural, que es el que se usa para contar.",
       secciones: [
         { id: "u12-pl-nom", titulo: "Nominativo plural (repaso)",
-          texto: "masculino y femenino en **-а**: **-ы**: студе́нт → студе́нты, маши́на → маши́ны\nDespués de **г, к, х, ж, ш, ч, щ**, y en **-ь**, **-й**, **-я**: **-и**: кни́га → кни́ги, музе́й → музе́и\nneutro: **-о** → **-а**: сло́во → слова́\nIrregulares: друг → друзья́, брат → бра́тья, ребёнок → де́ти, челове́к → лю́ди" },
+          texto: "masculino y femenino en **-а**: **-ы**: студе́нт → студе́нты, маши́на → маши́ны\nDespués de **г, к, х, ж, ш, ч, щ**, y en **-ь**, **-й**, **-я**: **-и**: кни́га → кни́ги, музе́й → музе́и\nneutro: **-о** → **-а**: сло́во → слова́\nIrregulares: друг → друзья́, брат → бра́тья, сын → сыновья́, ребёнок → де́ти, челове́к → лю́ди\nMasculinos en **-а**: дом → дома́, го́род → города́, учи́тель → учителя́" },
         { id: "u12-gen-pl", titulo: "Genitivo plural: las terminaciones",
           antes: { pide: "студе́нт → студе́нтов · биле́т → биле́тов. ¿Y магази́н?", opciones: ["магази́нов", "магази́н"], ok: "магази́нов", por: "Masculino terminado en consonante: **-ов**." },
           texto: "masculino: **-ов**: студе́нт → студе́нтов\nmasculino en **-й**: **-ев**: музе́й → музе́ев\nmasculino en **-ь, -ж, -ш, -ч, -щ**: **-ей**: учи́тель → учителе́й, врач → враче́й\nfemenino en **-а** y neutro en **-о**: se saca la vocal: кни́га → книг, сло́во → слов\nA veces aparece una vocal para poder pronunciarlo: ру́чка → ру́чек, письмо́ → пи́сем",
@@ -339,7 +339,7 @@ const UNIDAD_12 = {
           errores: [{ mal: "пять кни́ги", bien: "пять {книг}", por: "De 5 en adelante, genitivo plural." }],
           chequeo: [{ pide: "мно́го ___ (музе́й)", opciones: ["музе́ев", "музе́ов"], ok: "музе́ев", por: "En **-й**: **-ев**." }] },
         { id: "u12-gen-pl-irreg", titulo: "Los irregulares",
-          texto: "Algunos de los más usados son irregulares: друг → друзе́й, брат → бра́тьев, ребёнок → дете́й, челове́к → люде́й, год → лет.",
+          texto: "Algunos de los más usados son irregulares: друг → друзе́й, брат → бра́тьев, сын → сынове́й, ребёнок → дете́й, челове́к → люде́й, год → лет.",
           ejemplos: [
             { ru: "У меня́ мно́го {друзе́й}.", es: "Tengo muchos amigos.", por: "друг → друзе́й." },
             { ru: "Мне два́дцать {лет}.", es: "Tengo veinte años.", por: "год → лет." }],

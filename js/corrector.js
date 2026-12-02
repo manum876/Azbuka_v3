@@ -283,9 +283,17 @@ function azCorregir(respuesta, esperadas, opts) {
   const out = { resultado: AZ_R_MAL, esperada: lista[0] || "", palabras: [], notas: [], resumen: "" };
   if (!U.length) { out.resumen = "No escribiste nada."; return out; }
 
+  /* ¿Palabras pegadas? («онаиспользует» por «Она́ испо́льзует»): es un error,
+     pero se avisa que faltan espacios en vez de marcar otra palabra (02/12/2026) */
+  const pegar = function (T) { return T.filter(function (t) { return !t.opc; }).map(function (t) { return clave0(t.t || t); }).join(""); };
+  const pegada = lista.find(function (s) {
+    const E = azParseEsperada(s).filter(function (t) { return !t.opc; });
+    return E.length > crudos.length && pegar(E) === pegar(crudos);
+  });
+
   /* elegir la esperada que mejor encaja */
   let mejor = null;
-  lista.forEach(function (s) {
+  (pegada ? [pegada] : lista).forEach(function (s) {
     const E = limpiar(azParseEsperada(s));
     const al = azAlinear(U, E, modo);
     if (!mejor || al.costo < mejor.al.costo) mejor = { s: s, E: E, al: al };
@@ -327,6 +335,17 @@ function azCorregir(respuesta, esperadas, opts) {
     }
   }
 
+  if (pegada) {
+    const enE = {};
+    azParseEsperada(pegada).forEach(function (t) { enE[clave0(t.t)] = true; });
+    out.orden = false;
+    out.notas = [];
+    out.palabras = crudos.map(function (t) {
+      return enE[clave0(t)] ? { escrito: t, esperado: t, estado: "ok", motivo: "" }
+        : { escrito: t, esperado: "", estado: "mal", motivo: "Faltan espacios: son palabras separadas." };
+    });
+    peor = AZ_R_MAL;
+  }
   out.resultado = peor;
 
   /* Tu respuesta tal como la escribiste, con el estado de cada palabra */
@@ -353,7 +372,7 @@ function azCorregir(respuesta, esperadas, opts) {
   });
   if (pos < txt.length) out.correcta.push({ t: txt.slice(pos) });
   const n = out.palabras.filter(function (p) { return p.estado !== "ok"; }).length;
-  out.resumen = peor === AZ_R_BIEN ? "Todo correcto." :
+  out.resumen = pegada ? "Faltan espacios entre las palabras." : peor === AZ_R_BIEN ? "Todo correcto." :
     out.orden ? "Revisa el orden de las palabras." :
     peor === AZ_R_CASI ? "Revisa " + (n === 1 ? "1 detalle." : n + " detalles.") :
     (n === 1 ? "Hay 1 error." : "Hay " + n + " errores.");

@@ -755,7 +755,7 @@ function ejerciciosUnidad6() {
     const PL = ["я", "ты", "он / она́", "мы", "вы", "они́"], pR = ["Я", "Ты", "Он", "Мы", "Вы", "Они́"];
     v.f.forEach((f, i) => {
       out.push({ id: "U6-conjw-" + v.id + "-" + i, tipo: "conjugar-escribir", forma: "escribir", dificultad: 2, modulo: 9, grupo: v.id + "-" + i, items: ["lex:" + v.id], pide: "Escribe la forma del verbo.",
-        grande: PL[i] + " + " + v.ac, audio: pR[i] + " " + f, audioManual: true, esperadas: [f, pR[i] + " " + f], idioma: "ru", explicacion: "**" + v.ac + " → " + PL[i] + " " + f + "**" });
+        grande: PL[i] + " + " + v.ac, audio: pR[i] + " " + f, audioManual: true, esperadas: [f, pR[i] + " " + f].concat(i === 2 ? ["Она́ " + f] : []), idioma: "ru", explicacion: "**" + v.ac + " → " + PL[i] + " " + f + "**" });
       if (i % 2 === 0) out.push({ id: "U6-conj-" + v.id + "-" + i, tipo: "conjugar", forma: "elegir", dificultad: 1, modulo: 9, grupo: v.id + "-c" + i, items: ["lex:" + v.id], pide: "Elige la forma de «" + v.ac + "».",
         grande: pR[i] + " _____", opciones: baraja(uniq(v.f).filter(x => x !== f).slice(0, 3).concat(f), vi + i), correcta: f, explicacion: "**" + v.ac + " → " + PL[i] + " " + f + "**" });
     });

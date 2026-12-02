@@ -320,7 +320,7 @@ const U14_ESPONT = [
 function U14_CONV() {
   const E = u14E;
   return { quien: "Ми́ша", genero: "m", titulo: "Conversación con Misha", chat: false, pasos: [
-    ["Приве́т! Как дела́?", "¡Hola! ¿Cómo andas?", "Contesta y devuelve la pregunta.", [E("cómo estás", "хорошо́|норма́льно|отли́чно|пло́хо|~ничего́"), { es: "una pregunta de vuelta", pregunta: true, formas: ["а ты", "а у тебя́"] }], "Хорошо́, спаси́бо! А ты?"],
+    ["Приве́т! Как дела́?", "¡Hola! ¿Qué tal?", "Contesta y devuelve la pregunta.", [E("cómo estás", "хорошо́|норма́льно|отли́чно|пло́хо|~ничего́"), { es: "una pregunta de vuelta", pregunta: true, formas: ["а ты", "а у тебя́"] }], "Хорошо́, спаси́бо! А ты?"],
     ["То́же хорошо́. Каки́е у тебя́ пла́ны на выходны́е?", "Bien también. ¿Qué planes tienes para el finde?", "Cuenta un plan.", [E("un plan", "бу́ду|пое́ду|пойду́|хочу́")], "В суббо́ту я пойду́ в кино́."],
     ["Отли́чно! С кем?", "¡Genial! ¿Con quién?", "Di con quién (с + instrumental).", [E("con quién", "с дру́гом|с подру́гой|с друзья́ми|с бра́том|с сестро́й|~с")], "С подру́гой."],
     ["А что вы бу́дете смотре́ть?", "¿Y qué van a ver?", "Contesta.", [E("qué", "фильм|~но́вый|~ру́сский")], "Но́вый ру́сский фильм."],

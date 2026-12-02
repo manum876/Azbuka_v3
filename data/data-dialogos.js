@@ -99,7 +99,7 @@ const DIALOGOS = [
 { "id":"DLG-001","titulo":"Saludo básico","tituloRu":"Как дела́?","situacion":"conocer","funcion":"saludar","nivel":"A1","personajes":["masha","lucas"],"vy":{"masha":"olga"},
   "lineas": [
     {"p":"masha","ru":"Приве́т, Лу́кас!","tr":"Priviét, Lúkas!","es":"¡Hola, Lucas!","lex":["CMR-02527","CMR-05557"],"f":["FRS-001"],"cul":"CUL-001","vy":{"ru":"Здра́вствуйте, Лу́кас!","tr":"Zdrástvuiti, Lúkas!","es":"¡Hola, Lucas!","lex":["CMR-05479","CMR-05557"],"f":["FRS-002"],"obs":"Здра́вствуйте es el saludo formal: se usa con вы."}},
-    {"p":"lucas","ru":"Приве́т! Как дела́?","tr":"Priviét! Kak dilá?","es":"¡Hola! ¿Cómo andas?","lex":["CMR-02527","CMR-00019","CMR-00065"],"f":["FRS-001","FRS-006"],"cul":"CUL-002","vy":{"ru":"Здра́вствуйте, О́льга Петро́вна! Как у вас дела́?","tr":"Zdrástvuiti, Ólga Pitróvna! Kak u vas dilá?","es":"¡Hola, Olga Petrovna! ¿Cómo le va?","lex":["CMR-05479","CMR-05558","PROPIO","CMR-00019","CMR-00021","CMR-00038","CMR-00065"],"f":["FRS-002","FRS-007"],"cul":"CUL-003"}},
+    {"p":"lucas","ru":"Приве́т! Как дела́?","tr":"Priviét! Kak dilá?","es":"¡Hola! ¿Qué tal?","lex":["CMR-02527","CMR-00019","CMR-00065"],"f":["FRS-001","FRS-006"],"cul":"CUL-002","vy":{"ru":"Здра́вствуйте, О́льга Петро́вна! Как у вас дела́?","tr":"Zdrástvuiti, Ólga Pitróvna! Kak u vas dilá?","es":"¡Hola, Olga Petrovna! ¿Cómo le va?","lex":["CMR-05479","CMR-05558","PROPIO","CMR-00019","CMR-00021","CMR-00038","CMR-00065"],"f":["FRS-002","FRS-007"],"cul":"CUL-003"}},
     {"p":"masha","ru":"Хорошо́, спаси́бо. А у тебя́?","tr":"Jarashó, spasíba. A u tibiá?","es":"Bien, gracias. ¿Y tú?","lex":["CMR-00190","CMR-02213","CMR-00010","CMR-00021","CMR-00033"],"f":["FRS-024"],"vy":{"ru":"Хорошо́, спаси́бо. А у вас?","tr":"Jarashó, spasíba. A u vas?","es":"Bien, gracias. ¿Y usted?","lex":["CMR-00190","CMR-02213","CMR-00010","CMR-00021","CMR-00038"],"f":["FRS-024"]}},
     {"p":"lucas","ru":"Норма́льно.","tr":"Narmálna.","es":"Bien, sin novedades.","lex":["CMR-03966"],"f":["FRS-008"],"obs":"Норма́льно no es «normal»: es la respuesta neutra, «bien»."}
   ] },
@@ -351,9 +351,9 @@ const DIALOGOS = [
   ] },
 { "id":"DLG-035","titulo":"No entiendo","tituloRu":"Я не понима́ю","situacion":"cortesia","funcion":"entender","nivel":"A1","unidad":2,"personajes":["dima","lucas"],
   "lineas": [
-    {"p":"dima","ru":"Приве́т! Как дела́?","tr":"Priviét! Kak dilá?","es":"¡Hola! ¿Cómo andas?","lex":["CMR-02527","CMR-00019","CMR-00065"],"f":["FRS-001","FRS-006"]},
+    {"p":"dima","ru":"Приве́т! Как жизнь?","tr":"Priviét! Kak zhizn?","es":"¡Hola! ¿Qué tal la vida?","lex":["CMR-02527","CMR-00019","CMR-00066"],"f":["FRS-001"],"obs":"«Как жизнь?» es otra forma de decir «Как дела́?». Lucas todavía no la conoce: por eso pide que repita."},
     {"p":"lucas","ru":"Извини́, я не понима́ю. Повтори́, пожа́луйста.","tr":"Izviní, ya nie panimáyu. Paftarí, pazháluista.","es":"Perdón, no entiendo. Repite, por favor.","lex":["CMR-01992","CMR-00005","CMR-00003","CMR-00160","CMR-01531","CMR-01243"],"f":["FRS-025","FRS-030"]},
-    {"p":"dima","ru":"Как дела́?","tr":"Kak dilá?","es":"¿Cómo andas?","lex":["CMR-00019","CMR-00065"],"f":["FRS-006"]},
+    {"p":"dima","ru":"Как дела́?","tr":"Kak dilá?","es":"¿Qué tal?","lex":["CMR-00019","CMR-00065"],"f":["FRS-006"]},
     {"p":"lucas","ru":"А! Хорошо́, спаси́бо. А у тебя́?","tr":"A! Jarashó, spasíba. A u tibiá?","es":"¡Ah! Bien, gracias. ¿Y tú?","lex":["CMR-00010","CMR-00190","CMR-02213","CMR-00010","CMR-00021","CMR-00033"],"f":["FRS-024","FRS-056"]},
     {"p":"dima","ru":"Так себе́.","tr":"Tak sibié.","es":"Más o menos.","lex":["CMR-00030","CMR-03476"],"f":["FRS-061"]}
   ] },
