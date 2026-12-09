@@ -74,13 +74,13 @@ function Chips({ lista, c, conAcc }) {
 
 /* Verbos del módulo 3: una tarjeta por verbo con sus cuatro formas (2 × 2),
    porque cinco columnas no entran en el ancho del teléfono. Se tocan para escuchar. */
-function TablaVerbos({ c }) {
+function TablaVerbos({ c, lista, nota }) {
   const forma = (pr, f) => h("button", { key: pr, onClick: () => azHablarRu(f), lang: "ru",
     style: { textAlign: "left", padding: "8px 12px", borderRadius: "var(--az-r)", background: c.bg2, border: `1px solid ${c.border}`, color: c.text, fontFamily: "inherit", cursor: "pointer", minWidth: 0 } },
     h("div", { style: { fontSize: "var(--az-fs-micro)", fontWeight: 700, letterSpacing: .5, color: c.textMuted } }, pr), h("div", { style: { fontSize: "var(--az-fs-cuerpo)", fontWeight: 700 } }, f));
   return h(React.Fragment, null,
-    h("div", { className: "u-text", style: { fontSize: "var(--az-fs-chico)", marginTop: 8 } }, "Toca una forma para escuchar cómo suena."),
-    Object.values(D4.verb).map(v => h("div", { key: v.id, className: "u-card", style: { padding: "12px 16px", marginTop: 12 } },
+    nota && h("div", { className: "u-text", style: { fontSize: "var(--az-fs-chico)", marginTop: 8 } }, "Toca una forma para escuchar cómo suena."),
+    lista.map(v => h("div", { key: v.id, className: "u-card", style: { padding: "12px 16px", marginTop: 12 } },
       h("div", { style: { display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" } },
         h("span", { lang: "ru", style: { fontSize: "var(--az-fs-subtitulo)", fontWeight: 800, color: c.gold } }, h(AzPalabra, { texto: v.ac, id: v.id })),
         h("span", { style: { fontSize: "var(--az-fs-chico)", color: c.textMuted } }, v.es)),
@@ -175,8 +175,9 @@ function App() {
         mod.n === 1 && h(React.Fragment, null, h("div", { className: "u-sec" }, "Doce palabras en nominativo y acusativo"),
           tablaAcc(vistas(1).map(sust4).filter(Boolean))),
         mod.n === 2 && h(React.Fragment, null, h("div", { className: "u-sec" }, "Personas y cosas"), h(Chips, { c, lista: chipsSust(2) })),
-        mod.n === 3 && h(React.Fragment, null, h("div", { className: "u-sec" }, "Los verbos de la unidad"),
-          h(TablaVerbos, { c })),
+        mod.n === 3 && h(React.Fragment, null,
+          h("div", { className: "u-sec" }, "Regulares: como чита́ть"), h(TablaVerbos, { c, nota: true, lista: Object.values(D4.verb).filter(u4Regular) }),
+          h("div", { className: "u-sec" }, "Irregulares: los que cambian más"), h(TablaVerbos, { c, lista: Object.values(D4.verb).filter(v => !u4Regular(v)) })),
         mod.grupo && h(React.Fragment, null,
           h("div", { className: "u-sec" }, { f: "Femeninos (y hombres en -а)", m: "Masculinos: cosas, personas y animales", n: "Neutros" }[mod.grupo]),
           tablaAcc(delModulo(mod.n, false))),

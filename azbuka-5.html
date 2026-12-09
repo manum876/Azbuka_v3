@@ -63,12 +63,12 @@ function detalleTarjeta(e) {
 }
 
 /* Tarjetas de verbos: una por verbo, con sus seis formas en 2 × 3. Se tocan para escuchar. */
-function TablaVerbos({ c, lista }) {
+function TablaVerbos({ c, lista, sinNota }) {
   const forma = (pr, f) => h("button", { key: pr, onClick: () => azHablarRu(f), lang: "ru",
     style: { textAlign: "left", padding: "8px 12px", borderRadius: "var(--az-r)", background: c.bg2, border: `1px solid ${c.border}`, color: c.text, fontFamily: "inherit", cursor: "pointer", minWidth: 0 } },
     h("div", { style: { fontSize: "var(--az-fs-micro)", fontWeight: 700, letterSpacing: .5, color: c.textMuted } }, pr), h("div", { style: { fontSize: "var(--az-fs-cuerpo)", fontWeight: 700 } }, f));
   return h(React.Fragment, null,
-    h("div", { className: "u-text", style: { fontSize: "var(--az-fs-chico)", marginTop: 8 } }, "Toca una forma para escuchar cómo suena."),
+    !sinNota && h("div", { className: "u-text", style: { fontSize: "var(--az-fs-chico)", marginTop: 8 } }, "Toca una forma para escuchar cómo suena."),
     lista.map(v => h("div", { key: v.id, className: "u-card", style: { padding: "12px 16px", marginTop: 12 } },
       h("div", { style: { display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" } },
         h("span", { lang: "ru", style: { fontSize: "var(--az-fs-subtitulo)", fontWeight: 800, color: c.gold } }, h(AzPalabra, { texto: v.ac, id: v.id })),
@@ -138,6 +138,13 @@ function App() {
   const reforzar = parte => setPractica({ titulo: "Reforzar: " + parte.nombre, pool: EJ_U5_BASE.filter(e => parte.tipos.indexOf(e.tipo) >= 0) });
 
   const c = azColors(darkMode);
+  /* Verbos separados en regulares y los que cambian (02/12/2026) */
+  const tablaPorTipo = (lista, tReg, tIrr) => {
+    const reg = lista.filter(u5Regular), irr = lista.filter(v => !u5Regular(v));
+    return h(React.Fragment, null,
+      reg.length > 0 && h(React.Fragment, null, h("div", { className: "u-sec" }, tReg), h(TablaVerbos, { c, lista: reg })),
+      irr.length > 0 && h(React.Fragment, null, h("div", { className: "u-sec" }, tIrr), h(TablaVerbos, { c, lista: irr, sinNota: reg.length > 0 })));
+  };
   const green = darkMode ? "#4CAF82" : "#2E7D55";
   const mod = modId ? unidad5Modulo(modId) : null;
   const idx = mod ? U.modulos.indexOf(mod) : -1;
@@ -174,8 +181,8 @@ function App() {
           h(AzTablaGrupos, { encabezados: ["Singular", "Plural"], c, filas: [
             [{ ru: "я", es: "yo" }, { ru: "мы", es: "nosotros" }], [{ ru: "ты", es: "tú" }, { ru: "вы", es: "ustedes / usted" }],
             [{ ru: "он", es: "él" }, { ru: "они́", es: "ellos / ellas", filas: 2 }], [{ ru: "она́", es: "ella" }, false]] })),
-        mod.grupo === 1 && h(React.Fragment, null, h("div", { className: "u-sec" }, "Los verbos de la primera conjugación"), h(TablaVerbos, { c, lista: verbosDe(1) })),
-        mod.grupo === 2 && h(React.Fragment, null, h("div", { className: "u-sec" }, "Los verbos de la segunda conjugación"), h(TablaVerbos, { c, lista: verbosDe(2) })),
+        mod.grupo === 1 && tablaPorTipo(verbosDe(1), "Primera conjugación: regulares", "Primera conjugación: los que cambian la raíz"),
+        mod.grupo === 2 && tablaPorTipo(verbosDe(2), "Segunda conjugación: regulares", "Segunda conjugación: una consonante de más en la forma de я"),
         mod.grupo === "e" && h(React.Fragment, null, h("div", { className: "u-sec" }, "Los verbos especiales"), h(TablaVerbos, { c, lista: verbosDe("e") })),
         mod.n === 5 && h(React.Fragment, null, h("div", { className: "u-sec" }, "Palabras nuevas (" + nuevasM5.length + ")"), h(AzVocabulario, { ids: nuevasM5, c }),
           h("button", { className: "ubtn", onClick: () => setTarjetas({ ids: OBJETIVO_U5.filter(id => (lexComerById(id).introducedIn || []).indexOf(5) >= 0 && !ampV.some(v => v.id === id)), titulo: "Palabras nuevas de la unidad" }) }, "Tarjetas: palabras nuevas")),
@@ -183,7 +190,7 @@ function App() {
         mod.n === 5 && ampV.length > 0 && h("div", { style: { marginTop: 24, paddingTop: 8, borderTop: `1px solid ${c.border}` } },
           h("div", { className: "u-sec" }, "Ampliación · opcional"),
           h("p", { className: "u-text", style: { fontSize: "var(--az-fs-cuerpo)" } }, "Más verbos que siguen los mismos modelos, para quien quiera sumar vocabulario. Es opcional: no entra en la práctica de la unidad ni en la evaluación."),
-          h(TablaVerbos, { c, lista: ampV }),
+          tablaPorTipo(ampV, "Regulares", "Irregulares"),
           h("button", { className: "ubtn", onClick: () => setTarjetas({ ids: ampV.map(v => v.id), titulo: "Ampliación: más verbos" }) }, "Tarjetas (" + ampV.length + ")"),
           h("button", { className: "ubtn sec", style: { marginTop: 12 }, onClick: practicarAmpliacion }, "Practicar la ampliación"))),
       mod.tipo === "lectura" && h(React.Fragment, null,

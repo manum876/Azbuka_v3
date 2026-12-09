@@ -217,7 +217,7 @@ const UNIDAD_4 = {
       secciones: [
         { titulo: "Cuatro formas por ahora", texto: "En esta unidad ves cuatro formas de cada verbo, una por pronombre: {я} (yo), он / она́ (él / ella, y también cualquier persona: ма́ма чита́ет), мы (nosotros) y они́ (ellos). Las formas de ты y вы llegan más adelante, junto con la conjugación completa." },
         { id: "u4-verbos-chitat", titulo: "El modelo de чита́ть",
-          texto: "Muchos verbos siguen el modelo de чита́ть: se saca la **-ть** del infinitivo y se agrega la terminación de cada persona. Igual que él van понима́ть, изуча́ть, слу́шать, покупа́ть, де́лать, открыва́ть y закрыва́ть.",
+          texto: "Muchos verbos siguen el modelo de чита́ть: se saca la **-ть** del infinitivo y se agrega la terminación de cada persona. Igual que él van знать, понима́ть, изуча́ть, слу́шать, покупа́ть, де́лать, открыва́ть y закрыва́ть.",
           ejemplos: [
             { ru: "Я {чита́ю} кни́гу.", es: "Leo un libro.", por: "Con {я}, la terminación es **-ю**." },
             { ru: "Ма́ма {слу́шает} пе́сню.", es: "Mamá escucha una canción.", por: "Ма́ма es una persona: forma de он / она́, **-ет**." },
@@ -513,7 +513,12 @@ function u4ReglaId(s) {
 }
 /* Verbos del modelo de чита́ть frente a los que cambian más */
 function u4ReglaVerbo(v) {
-  return /^(читать|понимать|изучать|слушать|покупать|делать|открывать|закрывать)$/.test(v.ac.replace(/\u0301/g, "")) ? "u4-verbos-chitat" : "u4-verbos-otros";
+  return u4Regular(v) ? "u4-verbos-chitat" : "u4-verbos-otros";
+}
+/* ¿Sigue el modelo de чита́ть? Sin -ть y con -ю / -ет / -ем / -ют (знать → зна́ю, зна́ет) (02/12/2026) */
+function u4Regular(v) {
+  const q = t => t.replace(/\u0301/g, ""), r = q(v.ac).replace(/ть$/, "");
+  return /[ая]$/.test(r) && ["ю", "ет", "ем", "ют"].every((t, i) => q(v.f[i]) === r + t);
 }
 
 /* Minúscula al principio, salvo los nombres propios (А́нна, Ива́н…) */

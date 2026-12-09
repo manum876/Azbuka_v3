@@ -470,6 +470,12 @@ function u5Datos() {
 function u5Cambio(v, i) {
   return "**" + v.ac + " → " + U5_PERS_LABEL[i] + " " + v.f[i] + "**";   /* dentro de la negrita, я no lleva llaves */
 }
+/* ¿Regular? 1.ª: sin -ть + -ешь (рабо́тать → рабо́таешь). 2.ª: la forma de я tiene la misma raíz que la de ты (говорю́ / говори́шь) (02/12/2026) */
+function u5Regular(v) {
+  const q = t => t.replace(/\u0301/g, "");
+  if (/ишь(ся)?$/.test(q(v.f[1]))) return q(v.f[0]).replace(/[юу]$/, "") === q(v.f[1]).replace(/ишь$/, "");
+  return q(v.f[1]) === q(v.ac).replace(/ть$/, "") + "ешь";
+}
 function u5EsVerbo(v, i) { return v.esF[[0, 1, 2, 3, 4, 4][i]]; }
 /* Por qué el objeto queda así (como en la Unidad 4) */
 function u5Acc(o) {
