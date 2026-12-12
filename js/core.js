@@ -1133,6 +1133,11 @@ async function azGuardarEnCuaderno(texto, fuente) {
       (Transliteración en los diálogos) arrancan apagados con "no". */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+  /* 12/12/2026: sw.js avisa «az-recargar» cuando la página que se acaba de abrir tiene una versión
+     nueva (Manu subió archivos): se recarga una vez y se ve la nueva. */
+  navigator.serviceWorker.addEventListener("message", e => {
+    if (e.data === "az-recargar" && !window.azRecargando) { window.azRecargando = true; location.reload(); }
+  });
 }
 const AZ_TRANSLIT_HASTA = 3;   /* modo automático: visible hasta la Unidad 3 (19/10/2026) */
 function azTranslitModo() {
